@@ -375,14 +375,14 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
             <h2>مُحْكَم 1.0.3 لأندرويد</h2>
             <p class="lead">نسخة وصول مبكر، تثبيت مباشر بدون متجر. الملف موقّع بمفتاح إصدار المشروع، وبتحديثه لاحقًا تحتفظ ببياناتك.</p>
             <div id="dlGate" class="gate">
-              <p class="gate-line">التحميل يفتح يوم ٣١ ديسمبر الساعة ١٢ ظهرًا</p>
+              <p class="gate-line">التحميل يفتح مع أول لحظة في ٢٠٢٧</p>
               <div class="count" role="timer" aria-label="الوقت المتبقي لفتح التحميل">
                 <div class="cell"><b id="cd-d">—</b><span>يوم</span></div>
                 <div class="cell"><b id="cd-h">—</b><span>ساعة</span></div>
                 <div class="cell"><b id="cd-m">—</b><span>دقيقة</span></div>
                 <div class="cell"><b id="cd-s">—</b><span>ثانية</span></div>
               </div>
-              <p class="small">العدّاد بتوقيت السعودية (غرينتش +٣). الصفحة تفتح التحميل تلقائيًا عند الموعد، من غير ما تحتاج تحدّثها.</p>
+              <p class="small">العدّاد بتوقيت السعودية (غرينتش +٣)، ويوصل الصفر عند منتصف الليل بين ٣١ ديسمبر و١ يناير ٢٠٢٧. الصفحة تفتح التحميل تلقائيًا، من غير ما تحتاج تحدّثها.</p>
             </div>
             <div id="dlLive" hidden>
               <div class="dl-actions">
@@ -525,7 +525,7 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
 </footer>
 <script>
 (function(){
-  var TARGET = Date.UTC(2026, 11, 31, 9, 0, 0); // 31 Dec 2026, 12:00 Riyadh (UTC+3)
+  var TARGET = Date.UTC(2026, 11, 31, 21, 0, 0); // 1 Jan 2027, 00:00 Riyadh (UTC+3)
   var gate = document.getElementById('dlGate');
   var live = document.getElementById('dlLive');
   var btn = document.getElementById('dlBtn');
