@@ -137,6 +137,12 @@ h2{font-size:clamp(23px,3.4vw,33px);line-height:1.35;margin:0 0 10px;font-weight
 .facts span:first-child{color:var(--muted)}
 .facts span:last-child{font-weight:600}
 .dl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gate{border:1px solid rgba(212,175,55,.34);background:rgba(212,175,55,.06);border-radius:18px;padding:18px 18px 16px;max-width:520px}
+.gate-line{margin:0 0 14px;font-size:17px;font-weight:700;color:var(--gold-2);line-height:1.6}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.count .cell{background:rgba(7,22,15,.55);border:1px solid rgba(212,175,55,.22);border-radius:12px;padding:10px 6px;text-align:center}
+.count b{display:block;font-size:24px;line-height:1.2;font-weight:700;color:var(--gold-3);font-variant-numeric:tabular-nums}
+.count span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .hash{margin-top:16px;font-size:12.5px;color:var(--muted);word-break:break-all}
 .hash code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;display:inline-block;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:#D9E7E0}
 .small{font-size:13px;color:var(--muted);margin-top:14px}
@@ -212,7 +218,7 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
     </span>
     <a class="btn btn-gold" href="#download">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-      تحميل 1.0.3
+      التحميل
     </a>
   </div>
 </header>
@@ -230,7 +236,7 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
         <div class="cta-row">
           <a class="btn btn-gold" href="#download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-            حمّل نسخة الأندرويد
+            التحميل
           </a>
           <a class="btn btn-ghost" href="#how">إزاي يحسب المتاح؟</a>
         </div>
@@ -368,15 +374,27 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
             <p class="sec-label">التحميل</p>
             <h2>مُحْكَم 1.0.3 لأندرويد</h2>
             <p class="lead">نسخة وصول مبكر، تثبيت مباشر بدون متجر. الملف موقّع بمفتاح إصدار المشروع، وبتحديثه لاحقًا تحتفظ ببياناتك.</p>
-            <div class="dl-actions">
-              <a class="btn btn-gold" href="MUHKAM-v1.0.3.apk" download="MUHKAM-v1.0.3.apk" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-                حمّل APK (9.1 ميجابايت)
-              </a>
-              <a class="btn btn-ghost" href="MUHKAM-v1.0.3.apk.sha256">بصمة الملف</a>
+            <div id="dlGate" class="gate">
+              <p class="gate-line">التحميل يفتح يوم ٣١ ديسمبر الساعة ١٢ ظهرًا</p>
+              <div class="count" role="timer" aria-label="الوقت المتبقي لفتح التحميل">
+                <div class="cell"><b id="cd-d">—</b><span>يوم</span></div>
+                <div class="cell"><b id="cd-h">—</b><span>ساعة</span></div>
+                <div class="cell"><b id="cd-m">—</b><span>دقيقة</span></div>
+                <div class="cell"><b id="cd-s">—</b><span>ثانية</span></div>
+              </div>
+              <p class="small">العدّاد بتوقيت السعودية (غرينتش +٣). الصفحة تفتح التحميل تلقائيًا عند الموعد، من غير ما تحتاج تحدّثها.</p>
             </div>
-            <p class="hash">SHA-256: <code>91fa672ab42752f5830f69d2561fd3ad31e7a4bd0b23147eb2b191ccf3ef0d15</code></p>
-            <p class="small">لو ظهر تحذير من المتصفح أو Play Protect عند التثبيت، ده متوقع للتوزيع المباشر خارج المتجر. التثبيت مسؤوليتك، والتطبيق لا يطلب صلاحيات إضافية غير اللازمة.</p>
+            <div id="dlLive" hidden>
+              <div class="dl-actions">
+                <a class="btn btn-gold" id="dlBtn" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+                  حمّل APK (9.1 ميجابايت)
+                </a>
+                <a class="btn btn-ghost" id="dlSum">بصمة الملف</a>
+              </div>
+              <p class="hash">SHA-256: <code>91fa672ab42752f5830f69d2561fd3ad31e7a4bd0b23147eb2b191ccf3ef0d15</code></p>
+              <p class="small">لو ظهر تحذير من المتصفح أو Play Protect عند التثبيت، ده متوقع للتوزيع المباشر خارج المتجر. التثبيت مسؤوليتك، والتطبيق لا يطلب صلاحيات إضافية غير اللازمة.</p>
+            </div>
           </div>
           <div>
             <ul class="facts">
@@ -455,7 +473,7 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
       </details>
       <details class="faq">
         <summary>ليه التثبيت خارج المتجر؟</summary>
-        <p>لأن النسخة الحالية نسخة وصول مبكر تُوزّع مباشرة. الملف موقّع بمفتاح إصدار المشروع، وبصمة الملف منشورة فوق لتتأكد إن النسخة لم تتغير.</p>
+        <p>لأن النسخة الحالية نسخة وصول مبكر تُوزّع مباشرة. الملف موقّع بمفتاح إصدار المشروع، وبصمة الملف تُنشر مع رابط التحميل عند فتحه لتتأكد إن النسخة لم تتغير.</p>
       </details>
     </div>
   </section>
@@ -505,5 +523,41 @@ footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);paddin
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var TARGET = Date.UTC(2026, 11, 31, 9, 0, 0); // 31 Dec 2026, 12:00 Riyadh (UTC+3)
+  var gate = document.getElementById('dlGate');
+  var live = document.getElementById('dlLive');
+  var btn = document.getElementById('dlBtn');
+  var sum = document.getElementById('dlSum');
+  var cells = { d: document.getElementById('cd-d'), h: document.getElementById('cd-h'), m: document.getElementById('cd-m'), s: document.getElementById('cd-s') };
+  if (!gate || !live || !btn) return;
+  var timer = null, shown = false;
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function reveal(){
+    if (shown) return;
+    shown = true;
+    if (timer) { clearInterval(timer); timer = null; }
+    var file = ['MUHKAM-v1.0.3', 'apk'].join('.');
+    btn.setAttribute('href', file);
+    btn.setAttribute('download', file);
+    if (sum) sum.setAttribute('href', file + '.sha256');
+    gate.hidden = true;
+    live.hidden = false;
+    btn.focus && btn.focus({ preventScroll: true });
+  }
+  function tick(){
+    var left = TARGET - Date.now();
+    if (left <= 0) { reveal(); return; }
+    var sec = Math.floor(left / 1000);
+    cells.d.textContent = two(Math.floor(sec / 86400));
+    cells.h.textContent = two(Math.floor(sec % 86400 / 3600));
+    cells.m.textContent = two(Math.floor(sec % 3600 / 60));
+    cells.s.textContent = two(sec % 60);
+  }
+  tick();
+  if (!shown) timer = setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
