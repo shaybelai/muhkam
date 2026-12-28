@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="18 18 72 72" role="img" aria-label="شعار مُحْكَم"><title>مُحْكَم — MUHKAM</title>
+ <defs><linearGradient id="gold" x1="0" x2=".85" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FFF0C2"/><stop offset=".53" stop-color="#F0CB76"/><stop offset="1" stop-color="#D79B42"/></linearGradient></defs>
+ <path d="M54 24 63 33H75V45L84 54 75 63V75H63L54 84 45 75H33V63L24 54 33 45V33H45Z" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M41 44 54 34 66 44 58 51M67 63 54 74 42 64 49 57" stroke="#BCDEBB" stroke-opacity=".8" stroke-width="2.4"/>
+  <path d="M47 56Q47 48 54 48Q60 48 60 54Q60 60 53 60H48Q42 60 42 66V69" stroke="url(#gold)" stroke-width="4.4"/>
+  <path d="M59 61 64 56 67 57 73 50" stroke="url(#gold)" stroke-width="2.9"/>
+ </g>
+</svg>
