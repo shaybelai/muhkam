@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُحْكَم | حارس راتبك الشخصي</title>
+<meta name="description" content="مُحْكَم تطبيق أندرويد لتنظيم راتبك والتزاماتك: يحجز الأقساط أولًا ويعطيك المتاح الآمن للصرف. يعمل بدون إنترنت، وبياناتك مشفّرة على جهازك، بدون ربط بنكي وبدون سحابة.">
+<meta name="theme-color" content="#0E2A22">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="مُحْكَم">
+<meta property="og:title" content="مُحْكَم | حارس راتبك الشخصي">
+<meta property="og:description" content="يحجز أقساطك والتزاماتك أولًا، ويعطيك رقمًا واحدًا صادقًا: كم تقدر تصرف اليوم بأمان. نسخة أندرويد 1.0.3 متاحة الآن.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/muhkam-icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="assets/muhkam-icon-512.png">
+<link rel="preload" href="assets/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'PlexAr';src:url(assets/plex-ar-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'PlexAr';src:url(assets/plex-ar-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'PlexAr';src:url(assets/plex-ar-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'PlexAr';src:url(assets/plex-lat-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193}
+@font-face{font-family:'PlexAr';src:url(assets/plex-lat-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193}
+@font-face{font-family:'PlexAr';src:url(assets/plex-lat-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193}
+
+:root{
+  --green:#0E2A22; --green-2:#12352B; --green-3:#0A201A; --ink:#07160F;
+  --gold:#D4AF37; --gold-2:#F0CB76; --gold-3:#FFF0C2;
+  --text:#F3F0E6; --muted:#A9BDB3; --line:rgba(212,175,55,.20);
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--green-3); color:var(--text);
+  font-family:'PlexAr',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-weight:400; line-height:1.85; font-size:17px;
+  background-image:
+    radial-gradient(1100px 620px at 85% -10%, rgba(212,175,55,.10), transparent 60%),
+    radial-gradient(900px 520px at 5% 8%, rgba(32,201,151,.07), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.07' stroke-width='1'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed,fixed,fixed;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold-2);text-decoration:none}
+a:hover{color:var(--gold-3)}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--gold);color:#14261F;padding:10px 16px;border-radius:10px;font-weight:700;z-index:99}
+.skip:focus{inset-inline-start:16px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(10,32,26,.82);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text)}
+.brand img{width:38px;height:38px;border-radius:11px;border:1px solid var(--line)}
+.brand b{font-size:19px;font-weight:700;letter-spacing:0}
+.brand span{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:-4px}
+.bar .spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(212,175,55,.07);color:var(--gold-2);border-radius:999px;padding:6px 12px;font-size:12.5px;line-height:1.4}
+.chip svg{width:14px;height:14px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#14261F;box-shadow:0 8px 24px rgba(212,175,55,.22)}
+.btn-gold:hover{background:linear-gradient(180deg,var(--gold-3),var(--gold-2));color:#14261F}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn svg{width:18px;height:18px}
+.bar .btn{min-height:42px;padding:9px 16px;font-size:14.5px;border-radius:12px}
+
+/* hero */
+.hero{padding:52px 0 20px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold-2);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(212,175,55,.06)}
+h1{font-size:clamp(30px,5.2vw,52px);line-height:1.28;margin:18px 0 12px;font-weight:700;letter-spacing:0}
+h1 em{font-style:normal;color:var(--gold-2)}
+.lede{font-size:clamp(16px,2.1vw,19px);color:#DCE9E2;margin:0 0 22px;max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+.meta-row li{display:flex;align-items:center;gap:7px}
+.meta-row svg{width:15px;height:15px;color:var(--gold);flex:none}
+.hero-art{position:relative;justify-self:center;width:100%;max-width:440px}
+.hero-art::before{content:"";position:absolute;inset:-18px;border-radius:32px;background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.20),transparent 65%);filter:blur(6px)}
+.hero-art img{position:relative;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+
+/* sections */
+section{padding:56px 0}
+section[id]{scroll-margin-top:86px}
+.sec-head{max-width:62ch;margin-bottom:26px}
+.sec-label{color:var(--gold-2);font-size:13px;font-weight:600;margin:0 0 6px}
+h2{font-size:clamp(23px,3.4vw,33px);line-height:1.35;margin:0 0 10px;font-weight:700}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(18,53,43,.92),rgba(14,42,34,.92));border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;font-size:19px;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card .ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,.10);border:1px solid var(--line);margin-bottom:14px}
+.card .ico svg{width:22px;height:22px;color:var(--gold-2)}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shot{margin:0;background:linear-gradient(180deg,rgba(18,53,43,.92),rgba(14,42,34,.92));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.shot figcaption{padding:14px 16px 16px;font-size:15px;color:#D9E7E0}
+.shot figcaption b{display:block;color:var(--gold-2);font-size:14px;margin-bottom:3px}
+
+.compare{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15.5px}
+.compare th,.compare td{padding:14px 16px;text-align:right;border-bottom:1px solid rgba(212,175,55,.12);vertical-align:top}
+.compare thead th{background:rgba(212,175,55,.08);color:var(--gold-2);font-size:14px;font-weight:700}
+.compare tbody tr:last-child td,.compare tbody tr:last-child th{border-bottom:0}
+.compare tbody th{font-weight:600;color:var(--text);background:rgba(255,255,255,.015)}
+.compare td.yes{color:#9FE3C0}
+.compare td.no{color:#C9BFA8}
+.note{color:var(--muted);font-size:13px;margin:12px 0 0}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.step{background:linear-gradient(180deg,rgba(18,53,43,.92),rgba(14,42,34,.92));border:1px solid var(--line);border-radius:18px;padding:22px}
+.step b.num{display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:rgba(212,175,55,.12);border:1px solid var(--line);color:var(--gold-2);font-weight:700;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+
+.dl{background:linear-gradient(180deg,rgba(24,66,53,.95),rgba(12,36,29,.95));border:1px solid rgba(212,175,55,.34);border-radius:24px;padding:30px;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.dl-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.dl h2{margin-bottom:8px}
+.dl p.lead{color:#DCE9E2;margin:0 0 20px;font-size:16px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14.5px}
+.facts li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(212,175,55,.18);padding-bottom:8px}
+.facts span:first-child{color:var(--muted)}
+.facts span:last-child{font-weight:600}
+.dl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hash{margin-top:16px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.hash code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;display:inline-block;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:#D9E7E0}
+.small{font-size:13px;color:var(--muted);margin-top:14px}
+
+details.faq{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px;background:rgba(18,53,43,.6)}
+details.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:16.5px;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";float:left;color:var(--gold-2);font-weight:700}
+details.faq[open] summary::after{content:"–"}
+details.faq p{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+
+.legal{display:grid;grid-template-columns:1fr;gap:16px}
+.legal article{background:rgba(10,32,26,.7);border:1px solid var(--line);border-radius:18px;padding:22px}
+.legal h3{margin:0 0 8px;font-size:18px;color:var(--gold-2)}
+.legal p{margin:0;color:#C8D8D0;font-size:15px;line-height:1.95}
+
+footer.site{border-top:1px solid var(--line);background:rgba(7,22,15,.72);padding:34px 0 40px;margin-top:24px}
+.foot{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+.foot .brand img{width:34px;height:34px}
+.foot-lines{max-width:52ch;color:var(--muted);font-size:14px}
+.foot-lines p{margin:0 0 6px}
+.foot-lines strong{color:var(--text);font-weight:600}
+.foot nav{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(212,175,55,.12);color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-art{max-width:340px;margin:0 auto}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr;gap:14px}
+  .shot img{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr;gap:22px}
+  section{padding:44px 0}
+  .hero{padding:34px 0 8px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .brand span span{display:none}
+  .bar{gap:10px}
+  .bar .chip{display:none}
+  .brand b{font-size:17px}
+  .facts{grid-template-columns:1fr}
+  .dl{padding:22px 18px}
+  .compare,.compare thead,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
+  .compare thead{display:none}
+  .compare tbody tr{border-bottom:1px solid rgba(212,175,55,.16);padding:10px 0}
+  .compare tbody th{background:transparent;padding:6px 16px 2px;color:var(--gold-2)}
+  .compare td{padding:4px 16px;border-bottom:0}
+  .compare td::before{content:attr(data-col) " · ";color:var(--muted);font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="مُحْكَم، الصفحة الرئيسية">
+      <img src="assets/muhkam-icon-512.png" alt="" width="38" height="38">
+      <span>
+        <b>مُحْكَم</b>
+        <span>MUHKAM · تنظيم مالي شخصي</span>
+      </span>
+    </a>
+    <div class="spacer"></div>
+    <span class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3z"/></svg>
+      برعاية رسمية من شاي بالـ AI
+    </span>
+    <a class="btn btn-gold" href="#download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+      تحميل 1.0.3
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- 1 · hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">تطبيق أندرويد · نسخة وصول مبكر</span>
+        <h1>حارس راتبك<br><em>الشخصي</em></h1>
+        <p class="lede">مُحْكَم يحجز أقساطك والتزاماتك أولًا، ويعطيك رقمًا واحدًا صادقًا: كم تقدر تصرف اليوم بأمان. كل الحساب داخل جوالك، بدون ربط بنكي وبدون سحابة.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+            حمّل نسخة الأندرويد
+          </a>
+          <a class="btn btn-ghost" href="#how">إزاي يحسب المتاح؟</a>
+        </div>
+        <ul class="meta-row">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg> أندرويد 8.0 وأحدث</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> 9.1 ميجابايت</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> بدون حساب ولا تسجيل</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg> يعمل بدون إنترنت</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="assets/sanad-greeting.webp" width="1100" height="1100" alt="سَنَد، مساعد مُحْكَم، يرحب بالمستخدم" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <!-- 2 · value -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">ليه مُحْكَم</p>
+        <h2>الرصيد مش هو الفلوس اللي تقدر تصرفها</h2>
+        <p>أغلب التطبيقات تقول لك وين ذهبت فلوسك بعد ما تصرفها. مُحْكَم يبدأ من الناحية التانية: يحجز الالتزامات القادمة أولًا، وبعدها يقول لك المتاح.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>المتاح الآمن للصرف</h3>
+          <p>رقم واحد يوضّح كم تقدر تصرف فعلًا بعد حجز الأقساط والالتزامات، بدل رصيد مضلِّل يخليك تصرف أكثر من حقّك.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18M8 15h3"/></svg></div>
+          <h3>الأقساط والالتزامات في مكان واحد</h3>
+          <p>أقساطك والالتزامات الشهرية مسجّلة بتاريخها، فتشوف أثرها من أول دورة الراتب بدل ما تفاجئك آخر الشهر.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+          <h3>بياناتك على جهازك</h3>
+          <p>التطبيق مشفّر محليًا، ويفتح بالبصمة أو رمز PIN. ما يربط حسابك البنكي، وما يرفع حركاتك لخادم.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></svg></div>
+          <h3>بدون إعلانات</h3>
+          <p>ما فيش إعلانات ولا بيع بيانات. التطبيق أداة تنظيم مالي، مش منصة تسويق ولا وسيط تمويل.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · sanad -->
+  <section id="sanad">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">سَنَد</p>
+        <h2>مساعدك داخل التطبيق</h2>
+        <p>سَنَد يشرح لك الشاشات ويجيب من أرقامك أنت، ويخفف لهجته لما المتاح يضيق. مش روبوت محادثة عام، ولا يطلب بياناتك.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/sanad-greeting.webp" width="1100" height="1100" alt="سَنَد يرحب بالمستخدم داخل التطبيق" loading="lazy">
+          <figcaption><b>يرحّب ويفسّر</b> يبدأ معك بجملة قصيرة ويشرح كل تبويب أول مرة تدخله.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/sanad-dashboard.webp" width="1100" height="1100" alt="سَنَد يشير إلى لوحة الأرقام والتقارير" loading="lazy">
+          <figcaption><b>يربط أرقامك</b> يوضّح علاقة المتاح بالالتزامات والاتجاه خلال الدورة.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/sanad-alert.webp" width="1100" height="1100" alt="سَنَد ينبّه المستخدم قبل ضيق المتاح" loading="lazy">
+          <figcaption><b>ينبّه بدري</b> ينبهك قبل ما يضيق المتاح، بدل ما تكتشف الموضوع آخر الشهر.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · compare -->
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">المقارنة</p>
+        <h2>إيه اللي يختلف عن تطبيقات المصاريف؟</h2>
+        <p>الفرق الأساسي إن مُحْكَم يبدأ بالالتزامات، ويخزّن كل شيء على جهازك.</p>
+      </div>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">المقارنة</th><th scope="col">مُحْكَم</th><th scope="col">تطبيقات المصاريف الشائعة</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ربط الحساب البنكي</th><td class="yes" data-col="مُحْكَم">لا يلزم</td><td class="no" data-col="الشائعة">غالبًا مطلوب</td></tr>
+          <tr><th scope="row">مكان البيانات</th><td class="yes" data-col="مُحْكَم">جهازك، مشفّرة</td><td class="no" data-col="الشائعة">خوادم سحابية</td></tr>
+          <tr><th scope="row">الإعلانات</th><td class="yes" data-col="مُحْكَم">لا</td><td class="no" data-col="الشائعة">قد توجد</td></tr>
+          <tr><th scope="row">يحجز الأقساط قبل عرض المتاح</th><td class="yes" data-col="مُحْكَم">نعم</td><td class="no" data-col="الشائعة">غالبًا لا</td></tr>
+          <tr><th scope="row">العمل بدون إنترنت</th><td class="yes" data-col="مُحْكَم">نعم</td><td class="no" data-col="الشائعة">محدود</td></tr>
+          <tr><th scope="row">فتح بالبصمة أو رمز PIN</th><td class="yes" data-col="مُحْكَم">نعم</td><td class="no" data-col="الشائعة">يختلف</td></tr>
+        </tbody>
+      </table>
+      <p class="note">المقارنة وصف عام للشائع في تطبيقات إدارة المصاريف، وقد يختلف من تطبيق لآخر.</p>
+    </div>
+  </section>
+
+  <!-- 5 · how -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">البداية</p>
+        <h2>ثلاث خطوات وتشوف رقمك الحقيقي</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <b class="num">1</b>
+          <h3>ثبّت النسخة</h3>
+          <p>نزّل ملف APK من الصفحة دي. التطبيق لسه خارج المتاجر، فـ أندرويد قد يطلب السماح بالتثبيت من مصدر غير معروف.</p>
+        </article>
+        <article class="step">
+          <b class="num">2</b>
+          <h3>أدخل راتبك والتزاماتك</h3>
+          <p>حدّد موعد الراتب، والأقساط، والمصاريف الثابتة مرة واحدة. بعدها كل عملية تسجّلها تحدّث الصورة.</p>
+        </article>
+        <article class="step">
+          <b class="num">3</b>
+          <h3>اتبع المتاح الآمن</h3>
+          <p>شوف المتاح اليومي، وسجّل مصاريفك من الشاشة الرئيسية. القرار يبقى قرارك، والتطبيق يحسب ويوضّح.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · download -->
+  <section id="download">
+    <div class="wrap">
+      <div class="dl">
+        <div class="dl-grid">
+          <div>
+            <p class="sec-label">التحميل</p>
+            <h2>مُحْكَم 1.0.3 لأندرويد</h2>
+            <p class="lead">نسخة وصول مبكر، تثبيت مباشر بدون متجر. الملف موقّع بمفتاح إصدار المشروع، وبتحديثه لاحقًا تحتفظ ببياناتك.</p>
+            <div class="dl-actions">
+              <a class="btn btn-gold" href="MUHKAM-v1.0.3.apk" download="MUHKAM-v1.0.3.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+                حمّل APK (9.1 ميجابايت)
+              </a>
+              <a class="btn btn-ghost" href="MUHKAM-v1.0.3.apk.sha256">بصمة الملف</a>
+            </div>
+            <p class="hash">SHA-256: <code>91fa672ab42752f5830f69d2561fd3ad31e7a4bd0b23147eb2b191ccf3ef0d15</code></p>
+            <p class="small">لو ظهر تحذير من المتصفح أو Play Protect عند التثبيت، ده متوقع للتوزيع المباشر خارج المتجر. التثبيت مسؤوليتك، والتطبيق لا يطلب صلاحيات إضافية غير اللازمة.</p>
+          </div>
+          <div>
+            <ul class="facts">
+              <li><span>الإصدار</span><span>1.0.3</span></li>
+              <li><span>اسم الحزمة</span><span dir="ltr">com.muhkam.app</span></li>
+              <li><span>الحجم</span><span>9.1 ميجابايت</span></li>
+              <li><span>أندرويد</span><span>8.0 وأحدث</span></li>
+              <li><span>التوقيع</span><span>مفتاح إصدار المشروع</span></li>
+              <li><span>التثبيت</span><span>مباشر (APK)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · privacy -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">الخصوصية</p>
+        <h2>ما فيش سحابة تشيل همّك</h2>
+        <p>كل ما تدخله يبقى على جهازك. مفيش حساب، ولا مزامنة، ولا خادم يستقبل حركاتك.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>تشفير محلي</h3>
+          <p>بياناتك محفوظة مشفّرة على الجهاز، ومحمية بقفل التطبيق.</p>
+        </article>
+        <article class="card">
+          <h3>بصمة أو رمز PIN</h3>
+          <p>تفتح التطبيق بالبصمة، ومعاها دائمًا بديل رمز PIN لو البصمة مش متاحة.</p>
+        </article>
+        <article class="card">
+          <h3>نسخة احتياطية بيدك</h3>
+          <p>تصدّر نسخة مشفّرة وتحتفظ بها في المكان اللي تختاره. استعادتها وكلمة مرورها مسؤوليتك.</p>
+        </article>
+        <article class="card">
+          <h3>بدون ربط بنكي</h3>
+          <p>ما نطلبش بيانات دخول بنكك ولا نقرأ كشوفك. الأرقام تدخلها بنفسك.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · faq -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">أسئلة متكررة</p>
+        <h2>قبل ما تثبّت</h2>
+      </div>
+      <details class="faq">
+        <summary>هل التطبيق يحتاج إنترنت؟</summary>
+        <p>لا. الحساب كله على جهازك. تحتاج إنترنت لتحميل التطبيق أو تحديثه فقط.</p>
+      </details>
+      <details class="faq">
+        <summary>هل يربط حسابي البنكي؟</summary>
+        <p>لا. مُحْكَم ما يطلبش بيانات بنكية ولا يقرأ كشوفك. أنت تدخل الراتب والالتزامات والمصاريف بنفسك.</p>
+      </details>
+      <details class="faq">
+        <summary>وين تُحفظ بياناتي؟</summary>
+        <p>مشفّرة على جهازك فقط. ما فيش حساب سحابي ولا مزامنة بين الأجهزة.</p>
+      </details>
+      <details class="faq">
+        <summary>لو غيّرت جوالي؟</summary>
+        <p>صدّر نسخة احتياطية مشفّرة قبل التغيير، واستعدها على الجهاز الجديد. احتفظ بالنسخة وكلمة مرورها، لأننا لا نملك وسيلة لاستعادتها لك.</p>
+      </details>
+      <details class="faq">
+        <summary>هل هو بديل للمحاسب أو مستشار مالي؟</summary>
+        <p>لا. مُحْكَم أداة تنظيم وحساب شخصية، وليس مستشارًا ماليًا مرخّصًا ولا جهة تمويل، ولا يصدر توصيات استثمارية أو ائتمانية.</p>
+      </details>
+      <details class="faq">
+        <summary>إيه علاقة شاي بالـ AI بالتطبيق؟</summary>
+        <p>شاي بالـ AI هو الراعي الإعلاني والتسويقي الرسمي لإطلاق مُحْكَم، وليس مالك التطبيق ولا مطوّره ولا المسؤول عن تشغيله أو دعمه.</p>
+      </details>
+      <details class="faq">
+        <summary>ليه التثبيت خارج المتجر؟</summary>
+        <p>لأن النسخة الحالية نسخة وصول مبكر تُوزّع مباشرة. الملف موقّع بمفتاح إصدار المشروع، وبصمة الملف منشورة فوق لتتأكد إن النسخة لم تتغير.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 9 · legal -->
+  <section id="legal">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">الشروط</p>
+        <h2>إخلاء المسؤولية والرعاية</h2>
+      </div>
+      <div class="legal">
+        <article>
+          <h3>إخلاء المسؤولية</h3>
+          <p>إخلاء مسؤولية: «مُحْكَم» أداة محلية لتنظيم أموالك الشخصية وحساب التزاماتك وأقساطك. التطبيق ليس مستشارًا ماليًا مرخّصًا، ولا جهة تمويل، ولا بنكًا أو مؤسسة مالية، ولا يقدّم توصيات استثمارية أو ائتمانية. كل الحسابات والنتائج مبنية على البيانات التي تدخلها بنفسك، وهي تقديرات تنظيمية وليست بديلًا عن مراجعة مختص مرخّص أو عن كشوفك الرسمية. التطبيق لا يربط حسابك البنكي، ولا ينفّذ أي دفعات أو تحويلات. والنسخة الاحتياطية المشفّرة مسؤوليتك: احتفظ بها في مكان آمن، لأن استعادة بياناتك تعتمد على حفظك لها وعلى كلمة المرور.</p>
+        </article>
+        <article>
+          <h3>الرعاية والملكية</h3>
+          <p>«شاي بالـ AI» هو الراعي الإعلاني والتسويقي الرسمي لإطلاق «مُحْكَم»، وليس مالك التطبيق ولا مطوّره ولا المسؤول عن تشغيله أو دعمه أو بياناته. الرعاية تشمل التعريف بالتطبيق ونشر محتواه التسويقي، ولا تعني شراكة في الملكية أو في الأرباح أو في المسؤولية.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <img src="assets/muhkam-icon-512.png" alt="" width="34" height="34">
+        <span><b>مُحْكَم</b><span>MUHKAM</span></span>
+      </div>
+      <div class="foot-lines">
+        <p><strong>مُحْكَم</strong> تطبيق أندرويد لتنظيم المال الشخصي: يحجز الالتزامات أولًا ويعرض المتاح الآمن للصرف، ببيانات مشفّرة على جهازك.</p>
+        <p>برعاية إعلانية رسمية من <a href="https://shaybelai.onrender.com/ar">شاي بالـ AI</a>، والرعاية لا تعني ملكية التطبيق.</p>
+      </div>
+      <nav aria-label="روابط الصفحة">
+        <a href="#why">ليه مُحْكَم</a>
+        <a href="#how">البداية</a>
+        <a href="#download">التحميل</a>
+        <a href="#legal">إخلاء المسؤولية</a>
+      </nav>
+    </div>
+    <div class="copy">
+      <span>جميع الحقوق محفوظة © 2026 تطبيق مُحْكَم (MUHKAM)</span>
+      <span>نسخة الوصول المبكر 1.0.3 · آخر تحديث للصفحة: 28 ديسمبر 2026</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
